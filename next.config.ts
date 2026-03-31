@@ -5,8 +5,7 @@ const repoName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
 const basePath = isGithubActions && repoName ? `/${repoName}` : "";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  trailingSlash: true,
+  ...(isGithubActions && { output: "export", trailingSlash: true }),
   basePath,
   assetPrefix: basePath || undefined,
   images: {
