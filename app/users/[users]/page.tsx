@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import AppLineChart from "@/components/AppLineChart";
 
 export function generateStaticParams() {
-  return [{ users: "john-doe" }]
+  return [{ users: "john-doe" }, { users: "test" }]
 }
 
 const SingleUserPage = () => {
