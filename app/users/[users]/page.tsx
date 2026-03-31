@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button";
 import EditUser from "@/components/EditUser";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import AppLineChart from "@/components/AppLineChart";
 
 const SingleUserPage = () => {
     return (
@@ -145,9 +147,22 @@ const SingleUserPage = () => {
             {/* RIGHT */}
             <div className="w-full xl:w-2/3 space-y-6">
                 {/* USER CARD CONTAINER */}
-                <div className="bg-primary-foreground p-4 rounded-lg">User Card</div>
+                <div className="bg-primary-foreground p-4 rounded-lg space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Avatar>
+                      <AvatarImage src="https://avatars.githubusercontent.com/u/1?v=4" alt="User Avatar" />
+                      <AvatarFallback>JD</AvatarFallback>                      
+                    </Avatar>
+
+                    <h1 className="text-2xl font-semibold mt-4">John Doe</h1>
+                  </div>
+                  <p className="text-s text-muted-foreground">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
                 {/* CHART CONTAINER */}
-                <div className="bg-primary-foreground p-4 rounded-lg">Chart</div>
+                <div className="bg-primary-foreground p-4 rounded-lg">
+                  <h2 className="text-xl font-semibold mb-4">User activity</h2>
+                  <AppLineChart />
+                </div>
             </div>
         </div>
         </div>
